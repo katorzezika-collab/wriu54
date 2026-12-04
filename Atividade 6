@@ -1,0 +1,59 @@
+from typing import List, Optional
+
+class TreeNode:
+    def __init__(self, val: int):
+        self.val = val
+        self.left: Optional['TreeNode'] = None
+        self.right: Optional['TreeNode'] = None
+
+class BST:
+    def __init__(self):
+        self.root: Optional[TreeNode] = None
+
+    def insert(self, val: int):
+        def _insert(node: Optional[TreeNode], v: int) -> TreeNode:
+            if not node:
+                return TreeNode(v)
+            if v < node.val:
+                node.left = _insert(node.left, v)
+            elif v > node.val:
+                node.right = _insert(node.right, v)
+            return node
+        self.root = _insert(self.root, val)
+
+    def search(self, val: int) -> bool:
+        curr = self.root
+        while curr:
+            if curr.val == val:
+                return True
+            curr = curr.left if val < curr.val else curr.right
+        return False
+
+    def inorder(self) -> List[int]:
+        """Percurso em-ordem: retorna elementos ordenados."""
+        res: List[int] = []
+        def _inorder(node: Optional[TreeNode]):
+            if node:
+                _inorder(node.left)
+                res.append(node.val)
+                _inorder(node.right)
+        _inorder(self.root)
+        return res
+
+    def height(self) -> int:
+        def _height(node: Optional[TreeNode]) -> int:
+            if not node:
+                return 0
+            return 1 + max(_height(node.left), _height(node.right))
+        return _height(self.root)
+
+if __name__ == "__main__":
+    bst = BST()
+    for v in [50, 30, 70, 20, 40, 60, 80]:
+        bst.insert(v)
+
+    print("=== TESTE DE ÁRVORE BINÁRIA DE BUSCA (BST) ===")
+    print(f"Percurso Em-Ordem: {bst.inorder()}")
+    print(f"Altura da Árvore:  {bst.height()} níveis")
+    print(f"Busca 40:          {bst.search(40)}")
+    print(f"Busca 99:          {bst.search(99)}")
