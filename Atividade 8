@@ -1,0 +1,28 @@
+#include <stdio.h>
+
+typedef struct {
+    float base;
+    float altura;
+} Retangulo;
+
+float calcular_area(Retangulo *r) {
+    return r->base * r->altura;
+}
+
+float calcular_perimetro(Retangulo *r) {
+    return 2 * (r->base + r->altura);
+}
+
+int main(void) {
+    Retangulo meuRetangulo;
+
+    printf("Digite a base do retangulo: ");
+    scanf("%f", &meuRetangulo.base);
+    printf("Digite a altura do retangulo: ");
+    scanf("%f", &meuRetangulo.altura);
+
+    printf("Area: %.2f\n", calcular_area(&meuRetangulo));
+    printf("Perimetro: %.2f\n", calcular_perimetro(&meuRetangulo));
+
+    return 0;
+}
