@@ -1,0 +1,56 @@
+#include <stdio.h>
+
+int main() {
+    int N;
+
+    printf("Quantas pessoas serao digitadas? ");
+    scanf("%d", &N);
+
+    // Vetores paralelos (VLA): nomes é uma MATRIZ de char (N linhas, 50 colunas)
+    char nomes[N][50];
+    int idades[N];
+    double alturas[N];
+
+    // Lendo os dados de cada pessoa
+    for (int i = 0; i < N; i++) {
+        printf("Dados da %dª pessoa:\n", i + 1);
+
+        printf("Nome: ");
+        scanf(" %49[^\n]", nomes[i]); // o espaço antes de %[^\n] descarta o '\n' pendente da leitura anterior
+
+        printf("Idade: ");
+        scanf("%d", &idades[i]);
+
+        printf("Altura: ");
+        scanf("%lf", &alturas[i]);
+    }
+
+    // Processando os dados: calculando a soma das alturas e contando menores de 16
+    double somaAlturas = 0.0;
+    int contMenores = 0;
+    for (int i = 0; i < N; i++) {
+        somaAlturas += alturas[i];
+        if (idades[i] < 16) {
+            contMenores++;
+        }
+    }
+
+    // Calculando a média de altura
+    double alturaMedia = somaAlturas / N;
+
+    // Calculando o percentual de menores de 16 anos
+    double percentualMenores = ((double) contMenores * 100.0) / N;
+
+    // Apresentando os resultados
+    printf("\nAltura media: %.2f\n", alturaMedia);
+    printf("Pessoas com menos de 16 anos: %.1f%%\n", percentualMenores);
+
+    // Imprimindo o nome dos menores de 16
+    for (int i = 0; i < N; i++) {
+        if (idades[i] < 16) {
+            printf("%s\n", nomes[i]);
+        }
+    }
+
+    return 0;
+}
